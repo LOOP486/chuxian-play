@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>出线手记 · 箭头解谜</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #fff; }
+    body {
+      display: grid; place-items: center; overflow: hidden; overscroll-behavior: none;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    .phone { position: relative; width: 100%; height: 100%; }
+    .glass { width: 100%; height: 100%; position: relative; overflow: hidden; background: white; }
+    .screen {
+      position: absolute; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px);
+      left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px);
+    }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    .controls { position: absolute; inset: 0; pointer-events: none; }
+    .controls button { position: absolute; border: 0; border-radius: 5px; padding: 0; background: transparent; pointer-events: none; }
+    .controls button:focus-visible { outline: 2px solid #365da7; outline-offset: -2px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (pointer: fine), (min-width: 960px) and (min-height: 580px) and (orientation: landscape) {
+      .phone {
+        width: min(410px, calc((100vh - 36px) * .492), calc(100vw - 38px));
+        width: min(410px, calc((100dvh - 36px) * .492), calc(100vw - 38px));
+        height: auto; aspect-ratio: .492; padding: 9px;
+        border: 1px solid #535964; border-radius: 12.2% / 6%;
+        background: linear-gradient(105deg, #e0e2e6 0%, #444953 1.2%, #11151b 2.4%, #171b22 96.5%, #686e79 98.9%, #d5d9df 100%);
+        box-shadow: inset 0 0 0 1px #9b9fa6, inset 0 0 0 3px #24282e, 0 14px 30px -14px #17202e4a, 0 2px 5px #17202e1c;
+      }
+      .phone::before, .phone::after {
+        content: ""; position: absolute; width: 3px; border-radius: 1.5px;
+        background: linear-gradient(90deg, #8a9098, #373c44); pointer-events: none;
+      }
+      .phone::before { left: -3px; top: 21%; height: 5.5%; box-shadow: 0 3.4em 0 -0.25px #61666e; }
+      .phone::after { right: -3px; top: 28%; height: 8%; }
+      .glass { border-radius: 10.3% / 5.05%; box-shadow: 0 0 0 1px #07090b; }
+      .glass::before, .glass::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 9px;
+        z-index: 1; pointer-events: none;
+      }
+      .glass::before { top: 10px; width: 43px; height: 9px; background: #1c2027; }
+      .glass::after { bottom: 8px; width: 25%; height: 4px; background: #242932; }
+      .screen { inset: 25px 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="出线手记">
+    <div class="glass"><div class="screen">
+      <canvas id="board" aria-label="正在载入出线手记">请用支持 Canvas 的浏览器打开试玩。</canvas>
+      <div class="controls" role="group" aria-label="游戏操作"></div>
+      <p id="status" class="sr" role="status" aria-live="polite">正在载入出线手记</p>
+    </div></div>
+  </main>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<script src="game.min.js"></script></body>
+</html>
