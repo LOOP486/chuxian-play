@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>箭头手记 · 试玩</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#202532;background:#fafafa;margin:1.2rem}video{display:block;max-width:min(100%,590px);max-height:82vh;background:white;margin:0 auto .8rem}a{color:#294572}</style></head><body><p id="msg">正在载入《箭头手记》…</p><script>
+(async()=>{
+  const message=document.getElementById('msg'), hex=location.hash.slice(1);
+  if(!/^[0-9a-f]{64}$/.test(hex)){message.textContent='请打开包含访问密钥的完整试玩链接。';return;}
+  try{
+    const raw=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16));
+    const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+    const clip=new URLSearchParams(location.search).has('clip');
+    const response=await fetch(clip?'preview.bin':'game.bin');
+    if(!response.ok)throw Error('download');
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+    if(clip){
+      document.title='箭头手记 · 出线实录';
+      const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';
+      video.setAttribute('aria-label','五种出线反馈，带游戏原声');
+      video.src=URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
+      const game=document.createElement('a');game.href='./'+location.hash;game.textContent='打开试玩';
+      document.body.replaceChildren(video,game);return;
+    }
+    const stream=new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const html=await new Response(stream).text();
+    document.open();document.write(html);document.close();
+  }catch{message.textContent='载入失败。请用新版浏览器打开完整链接，或刷新重试。';}
+})();
+</script></body></html>
